@@ -14,6 +14,7 @@ import 'package:shared_preferences_platform_interface/shared_preferences_async_p
 import 'package:url_launcher_platform_interface/url_launcher_platform_interface.dart';
 
 import 'support/feed.dart';
+import 'support/releases.dart';
 
 class _FakeLauncher extends Fake
     with MockPlatformInterfaceMixin
@@ -39,6 +40,7 @@ void main() {
     WidgetTester tester, {
     Map<String, dynamic>? saved,
     Dio? website,
+    Map<String, Object> preferences = const {},
     Size size = const Size(390, 844),
     double textScale = 1,
   }) async {
@@ -51,9 +53,11 @@ void main() {
 
     SharedPreferences.setMockInitialValues({
       ApplicationConstants.keyPortfolio: jsonEncode(saved ?? builtInFeed()),
+      ...preferences,
     });
     SharedPreferencesAsyncPlatform.instance =
         InMemorySharedPreferencesAsync.empty();
+    installVersion('1.2.0');
     final theme = await setupApp();
     getIt.registerSingleton<Dio>(website ?? offlineWebsite);
 
@@ -164,8 +168,57 @@ void main() {
     expect(find.text('Senior Full-Stack Developer / AI-Powered'), findsOne);
   });
 
+  testWidgets('a newer version is offered on every page', (tester) async {
+    await start(tester, website: gitHubWith(releaseOf('1.3.0')));
+
+    for (final tab in ['About', 'Apps', 'Experience', 'Contact']) {
+      await openTab(tester, tab);
+      expect(find.text('Version 1.3.0 is out').hitTestable(), findsOne);
+      expect(find.text('You have 1.2.0').hitTestable(), findsOne);
+    }
+
+    await tester.tap(find.text('Download'));
+
+    expect(launcher.opened, [
+      'https://github.com/engSakr68/portfolio-app/releases/latest/download/mohamed-saber-portfolio.apk',
+    ]);
+  });
+
+  testWidgets('a dismissed update stays away', (tester) async {
+    await start(tester, website: gitHubWith(releaseOf('1.3.0')));
+
+    await tester.tap(find.byTooltip('Dismiss'));
+    await tester.pumpAndSettle();
+    expect(find.text('Version 1.3.0 is out'), findsNothing);
+
+    final preferences = await SharedPreferences.getInstance();
+    final dismissed = preferences.getString(
+      ApplicationConstants.keyDismissedUpdate,
+    );
+    await tester.pumpWidget(const SizedBox());
+    await start(
+      tester,
+      website: gitHubWith(releaseOf('1.3.0')),
+      preferences: {ApplicationConstants.keyDismissedUpdate: dismissed!},
+    );
+
+    expect(find.text('Version 1.3.0 is out'), findsNothing);
+  });
+
+  testWidgets('nothing is said when the app is up to date', (tester) async {
+    await start(tester, website: gitHubWith(releaseOf('1.2.0')));
+
+    expect(find.text('Download'), findsNothing);
+  });
+
   testWidgets('every page fits a small phone with large text', (tester) async {
-    await start(tester, size: const Size(320, 640), textScale: 1.6);
+    await start(
+      tester,
+      website: gitHubWith(releaseOf('1.3.0')),
+      size: const Size(320, 640),
+      textScale: 1.6,
+    );
+    expect(find.text('Version 1.3.0 is out'), findsOne);
 
     for (final tab in ['About', 'Apps', 'Experience', 'Contact']) {
       await openTab(tester, tab);

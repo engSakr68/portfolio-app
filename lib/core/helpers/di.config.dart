@@ -30,6 +30,14 @@ import 'package:portfolio/core/http/dio_helper/utils/handle_request_body.dart'
     as _i106;
 import 'package:portfolio/core/http/generic_http/generic_http.dart' as _i841;
 import 'package:portfolio/core/network/network_info.dart' as _i521;
+import 'package:portfolio/features/app_update/data/data_sources/app_update_remote_data_source.dart'
+    as _i365;
+import 'package:portfolio/features/app_update/data/data_sources/impl_app_update_remote_data_source.dart'
+    as _i486;
+import 'package:portfolio/features/app_update/data/repositories/impl_app_update_repository.dart'
+    as _i63;
+import 'package:portfolio/features/app_update/domain/repositories/app_update_repository.dart'
+    as _i783;
 import 'package:portfolio/features/portfolio/data/data_sources/impl_portfolio_local_data_source.dart'
     as _i379;
 import 'package:portfolio/features/portfolio/data/data_sources/impl_portfolio_remote_data_source.dart'
@@ -75,8 +83,17 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i925.PortfolioRemoteDataSource>(
       () => _i372.ImplPortfolioRemoteDataSource(),
     );
+    gh.factory<_i365.AppUpdateRemoteDataSource>(
+      () => _i486.ImplAppUpdateRemoteDataSource(),
+    );
     gh.factory<_i543.PortfolioLocalDataSource>(
       () => _i379.ImplPortfolioLocalDataSource(gh<_i994.SharedPrefService>()),
+    );
+    gh.factory<_i783.AppUpdateRepository>(
+      () => _i63.ImplAppUpdateRepository(
+        gh<_i365.AppUpdateRemoteDataSource>(),
+        gh<_i994.SharedPrefService>(),
+      ),
     );
     return this;
   }

@@ -49,9 +49,12 @@ class _DashboardPageState extends State<DashboardPage> {
                 ContactPage(portfolio: portfolio),
               ],
             ),
-            bottomNavigationBar: BottomNavBarWidget(
-              page: controller.page,
-              onOpen: _open,
+            bottomNavigationBar: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const UpdateNotice(),
+                BottomNavBarWidget(page: controller.page, onOpen: _open),
+              ],
             ),
           ),
         );

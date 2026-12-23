@@ -31,5 +31,16 @@ class AppConfig {
 
   String get baseAPIUrl => siteUrl;
 
-  static const sourceCodeUrl = 'https://github.com/engSakr68/portfolio-app';
+  static const _repository = 'engSakr68/portfolio-app';
+
+  static const sourceCodeUrl = 'https://github.com/$_repository';
+
+  static const latestReleaseUrl =
+      'https://api.github.com/repos/$_repository/releases/latest';
+
+  /// Every release carries the app under this name. The website links to it too.
+  static const androidFileName = 'mohamed-saber-portfolio.apk';
+
+  static const androidDownloadUrl =
+      '$sourceCodeUrl/releases/latest/download/$androidFileName';
 }

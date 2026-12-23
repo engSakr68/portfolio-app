@@ -26,7 +26,7 @@ Map<String, dynamic> builtInFeed() {
 }
 
 /// A website that answers every request with [feed].
-Dio websiteWith(Map<String, dynamic> feed) => _dio(
+Dio websiteWith(Map<String, dynamic> feed) => dioAnswering(
   (_) async => ResponseBody.fromString(
     jsonEncode(feed),
     200,
@@ -37,7 +37,7 @@ Dio websiteWith(Map<String, dynamic> feed) => _dio(
 );
 
 /// A website that can't be reached.
-Dio get offlineWebsite => _dio(
+Dio get offlineWebsite => dioAnswering(
   (options) async => throw DioException(
     requestOptions: options,
     type: DioExceptionType.connectionError,
@@ -46,7 +46,7 @@ Dio get offlineWebsite => _dio(
 );
 
 /// A website that answers with [status] and [body].
-Dio websiteAnswering(int status, String body) => _dio(
+Dio websiteAnswering(int status, String body) => dioAnswering(
   (_) async => ResponseBody.fromString(
     body,
     status,
@@ -56,7 +56,10 @@ Dio websiteAnswering(int status, String body) => _dio(
   ),
 );
 
-Dio _dio(Future<ResponseBody> Function(RequestOptions options) respond) {
+/// A connection where [respond] answers every request.
+Dio dioAnswering(
+  Future<ResponseBody> Function(RequestOptions options) respond,
+) {
   final dio = Dio(
     BaseOptions(responseType: ResponseType.json, validateStatus: (_) => true),
   );

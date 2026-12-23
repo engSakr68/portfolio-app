@@ -9,6 +9,7 @@ import 'package:portfolio/core/helpers/di.dart';
 import 'package:portfolio/core/routes/router_imports.dart';
 import 'package:portfolio/core/theme/themes/app_dark_theme.dart';
 import 'package:portfolio/core/theme/themes/app_light_theme.dart';
+import 'package:portfolio/features/app_update/domain/requesters/app_update_requester.dart';
 import 'package:portfolio/features/portfolio/domain/requesters/portfolio_requester.dart';
 
 class MyApp extends StatelessWidget {
@@ -24,6 +25,7 @@ class MyApp extends StatelessWidget {
           create: (_) => DeviceCubit()..updateThemeMode(initialTheme),
         ),
         BlocProvider(create: (_) => PortfolioRequester()..start()),
+        BlocProvider(create: (_) => AppUpdateRequester()..request()),
       ],
       child: AdaptiveTheme(
         light: AppLightTheme().theme,

@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:portfolio/core/requester/consumer/requester_consumer.dart';
 import 'package:portfolio/core/widgets/failure_view_widget.dart';
 import 'package:portfolio/features/about/presentation/pages/about/about_imports.dart';
+import 'package:portfolio/features/app_update/presentation/widgets/update_notice.dart';
 import 'package:portfolio/features/apps/presentation/pages/apps/apps_imports.dart';
 import 'package:portfolio/features/contact/presentation/pages/contact/contact_imports.dart';
 import 'package:portfolio/features/experience/presentation/pages/experience/experience_imports.dart';

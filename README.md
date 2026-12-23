@@ -7,6 +7,7 @@ A Flutter version of [my portfolio](https://portfolio-six-alpha-9vl8cd40tg.verce
 ## How it works
 
 - The website publishes its content as [`portfolio.json`](https://portfolio-six-alpha-9vl8cd40tg.vercel.app/portfolio.json), and the app reads it on every start. Publishing the site updates the app.
+- When a newer release is out, the Android app says so and links to the download.
 - The last download is kept on the phone, and a copy ships with the app, so the text is there offline. Images appear once they have been downloaded.
 - The app uses the same layout and core as the Resivo base: GetIt and Injectable, Dio, `MyResult`, requesters, auto_route, DeviceCubit, and AdaptiveTheme. The theme follows the phone until you pick light or dark.
 
