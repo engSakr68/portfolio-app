@@ -11,7 +11,7 @@
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 
 import 'package:auto_route/auto_route.dart' as _i3;
-import 'package:flutter/widgets.dart' as _i5;
+import 'package:flutter/material.dart' as _i5;
 import 'package:portfolio/features/apps/presentation/pages/app_details/app_details_imports.dart'
     as _i1;
 import 'package:portfolio/features/base/presentation/pages/dashboard/dashboard_imports.dart'

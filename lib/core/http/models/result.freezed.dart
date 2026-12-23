@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
+// ignore_for_file: type=lint
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'result.dart';
@@ -9,7 +9,6 @@ part of 'result.dart';
 // FreezedGenerator
 // **************************************************************************
 
-// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -21,7 +20,7 @@ mixin _$MyResult<T> {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is MyResult<T>);
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is MyResult<T>);
 }
 
 
@@ -30,7 +29,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-    return 'MyResult<$T>()';
+  return 'MyResult<$T>()';
 }
 
 
@@ -197,18 +196,16 @@ $IsSuccessCopyWith<T, IsSuccess<T>> get copyWith => _$IsSuccessCopyWithImpl<T, I
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is IsSuccess<T>&&const DeepCollectionEquality().equals(other.data, data));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is IsSuccess<T>&&const DeepCollectionEquality().equals(other.data, data));
 }
 
 
 @override
-int get hashCode {
-    return Object.hash(runtimeType,const DeepCollectionEquality().hash(data));
-}
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(data));
 
 @override
 String toString() {
-    return 'MyResult<$T>.isSuccess(data: $data)';
+  return 'MyResult<$T>.isSuccess(data: $data)';
 }
 
 
@@ -265,18 +262,16 @@ $IsErrorCopyWith<T, IsError<T>> get copyWith => _$IsErrorCopyWithImpl<T, IsError
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is IsError<T>&&(identical(other.error, error) || other.error == error));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is IsError<T>&&(identical(other.error, error) || other.error == error));
 }
 
 
 @override
-int get hashCode {
-    return Object.hash(runtimeType,error);
-}
+int get hashCode => Object.hash(runtimeType,error);
 
 @override
 String toString() {
-    return 'MyResult<$T>.isError(error: $error)';
+  return 'MyResult<$T>.isError(error: $error)';
 }
 
 

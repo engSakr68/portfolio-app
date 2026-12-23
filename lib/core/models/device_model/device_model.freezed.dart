@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
+// ignore_for_file: type=lint
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'device_model.dart';
@@ -9,7 +9,6 @@ part of 'device_model.dart';
 // FreezedGenerator
 // **************************************************************************
 
-// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -26,21 +25,16 @@ $DeviceModelCopyWith<DeviceModel> get copyWith => _$DeviceModelCopyWithImpl<Devi
 
 @override
 bool operator ==(Object other) {
-  final _this = this as DeviceModel;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is DeviceModel&&(identical(other.locale, _this.locale) || other.locale == _this.locale)&&(identical(other.auth, _this.auth) || other.auth == _this.auth)&&(identical(other.isBundle, _this.isBundle) || other.isBundle == _this.isBundle)&&(identical(other.isTablet, _this.isTablet) || other.isTablet == _this.isTablet)&&(identical(other.isSmallPhone, _this.isSmallPhone) || other.isSmallPhone == _this.isSmallPhone)&&(identical(other.isNetworkConnected, _this.isNetworkConnected) || other.isNetworkConnected == _this.isNetworkConnected)&&(identical(other.themeMode, _this.themeMode) || other.themeMode == _this.themeMode));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is DeviceModel&&(identical(other.locale, locale) || other.locale == locale)&&(identical(other.auth, auth) || other.auth == auth)&&(identical(other.isBundle, isBundle) || other.isBundle == isBundle)&&(identical(other.isTablet, isTablet) || other.isTablet == isTablet)&&(identical(other.isSmallPhone, isSmallPhone) || other.isSmallPhone == isSmallPhone)&&(identical(other.isNetworkConnected, isNetworkConnected) || other.isNetworkConnected == isNetworkConnected)&&(identical(other.themeMode, themeMode) || other.themeMode == themeMode));
 }
 
 
 @override
-int get hashCode {
-  final _this = this as DeviceModel;
-  return Object.hash(runtimeType,_this.locale,_this.auth,_this.isBundle,_this.isTablet,_this.isSmallPhone,_this.isNetworkConnected,_this.themeMode);
-}
+int get hashCode => Object.hash(runtimeType,locale,auth,isBundle,isTablet,isSmallPhone,isNetworkConnected,themeMode);
 
 @override
 String toString() {
-  final _this = this as DeviceModel;
-  return 'DeviceModel(locale: ${_this.locale}, auth: ${_this.auth}, isBundle: ${_this.isBundle}, isTablet: ${_this.isTablet}, isSmallPhone: ${_this.isSmallPhone}, isNetworkConnected: ${_this.isNetworkConnected}, themeMode: ${_this.themeMode})';
+  return 'DeviceModel(locale: $locale, auth: $auth, isBundle: $isBundle, isTablet: $isTablet, isSmallPhone: $isSmallPhone, isNetworkConnected: $isNetworkConnected, themeMode: $themeMode)';
 }
 
 
@@ -69,7 +63,7 @@ class _$DeviceModelCopyWithImpl<$Res>
 /// Create a copy of DeviceModel
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? locale = null,Object? auth = null,Object? isBundle = null,Object? isTablet = null,Object? isSmallPhone = null,Object? isNetworkConnected = null,Object? themeMode = null,}) {
-  return _then(DeviceModel(
+  return _then(_self.copyWith(
 locale: null == locale ? _self.locale : locale // ignore: cast_nullable_to_non_nullable
 as Locale,auth: null == auth ? _self.auth : auth // ignore: cast_nullable_to_non_nullable
 as bool,isBundle: null == isBundle ? _self.isBundle : isBundle // ignore: cast_nullable_to_non_nullable
@@ -239,18 +233,16 @@ _$DeviceModelCopyWith<_DeviceModel> get copyWith => __$DeviceModelCopyWithImpl<_
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _DeviceModel&&(identical(other.locale, locale) || other.locale == locale)&&(identical(other.auth, auth) || other.auth == auth)&&(identical(other.isBundle, isBundle) || other.isBundle == isBundle)&&(identical(other.isTablet, isTablet) || other.isTablet == isTablet)&&(identical(other.isSmallPhone, isSmallPhone) || other.isSmallPhone == isSmallPhone)&&(identical(other.isNetworkConnected, isNetworkConnected) || other.isNetworkConnected == isNetworkConnected)&&(identical(other.themeMode, themeMode) || other.themeMode == themeMode));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _DeviceModel&&(identical(other.locale, locale) || other.locale == locale)&&(identical(other.auth, auth) || other.auth == auth)&&(identical(other.isBundle, isBundle) || other.isBundle == isBundle)&&(identical(other.isTablet, isTablet) || other.isTablet == isTablet)&&(identical(other.isSmallPhone, isSmallPhone) || other.isSmallPhone == isSmallPhone)&&(identical(other.isNetworkConnected, isNetworkConnected) || other.isNetworkConnected == isNetworkConnected)&&(identical(other.themeMode, themeMode) || other.themeMode == themeMode));
 }
 
 
 @override
-int get hashCode {
-    return Object.hash(runtimeType,locale,auth,isBundle,isTablet,isSmallPhone,isNetworkConnected,themeMode);
-}
+int get hashCode => Object.hash(runtimeType,locale,auth,isBundle,isTablet,isSmallPhone,isNetworkConnected,themeMode);
 
 @override
 String toString() {
-    return 'DeviceModel(locale: $locale, auth: $auth, isBundle: $isBundle, isTablet: $isTablet, isSmallPhone: $isSmallPhone, isNetworkConnected: $isNetworkConnected, themeMode: $themeMode)';
+  return 'DeviceModel(locale: $locale, auth: $auth, isBundle: $isBundle, isTablet: $isTablet, isSmallPhone: $isSmallPhone, isNetworkConnected: $isNetworkConnected, themeMode: $themeMode)';
 }
 
 

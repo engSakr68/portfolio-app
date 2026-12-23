@@ -2,7 +2,7 @@ name: portfolio
 description: "Mohamed Saber's portfolio as a Flutter app."
 publish_to: 'none'
 
-version: 1.0.0+1
+version: 1.1.0+2
 
 environment:
   sdk: ^3.11.0
@@ -14,7 +14,7 @@ dependencies:
     sdk: flutter
 
   adaptive_theme: 3.7.2
-  auto_route: ^11.1.0
+  auto_route: ">=11.1.0 <11.2.0"
   bloc: ^9.2.0
   cached_network_image: ^3.4.1
   dio: ^5.8.0
@@ -34,11 +34,11 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
 
-  auto_route_generator: ^10.7.0
-  build_runner: ^2.16.2
+  auto_route_generator: ^10.5.0
+  build_runner: ^2.15.1
   flutter_lints: ^6.0.0
-  freezed: ^4.0.3
-  injectable_generator: ^3.1.4
+  freezed: ^3.2.5
+  injectable_generator: ^3.0.2
   url_launcher_platform_interface: ^2.3.2
   plugin_platform_interface: ^2.1.8
   shared_preferences_platform_interface: ^2.4.1

@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
+// ignore_for_file: type=lint
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'requester_state.dart';
@@ -9,7 +9,6 @@ part of 'requester_state.dart';
 // FreezedGenerator
 // **************************************************************************
 
-// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -20,7 +19,7 @@ mixin _$RequesterState<T> implements DiagnosticableTreeMixin {
 
 @override
 void debugFillProperties(DiagnosticPropertiesBuilder properties) {
-    properties
+  properties
     ..add(DiagnosticsProperty('type', 'RequesterState<$T>'))
     ;
 }
@@ -29,7 +28,7 @@ void debugFillProperties(DiagnosticPropertiesBuilder properties) {
 
 @override
 String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-    return 'RequesterState<$T>()';
+  return 'RequesterState<$T>()';
 }
 
 
@@ -202,7 +201,7 @@ class _Init<T> extends RequesterState<T> with DiagnosticableTreeMixin {
 
 @override
 void debugFillProperties(DiagnosticPropertiesBuilder properties) {
-    properties
+  properties
     ..add(DiagnosticsProperty('type', 'RequesterState<$T>.init'))
     ;
 }
@@ -211,7 +210,7 @@ void debugFillProperties(DiagnosticPropertiesBuilder properties) {
 
 @override
 String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-    return 'RequesterState<$T>.init()';
+  return 'RequesterState<$T>.init()';
 }
 
 
@@ -233,7 +232,7 @@ class _Loading<T> extends RequesterState<T> with DiagnosticableTreeMixin {
 
 @override
 void debugFillProperties(DiagnosticPropertiesBuilder properties) {
-    properties
+  properties
     ..add(DiagnosticsProperty('type', 'RequesterState<$T>.loading'))
     ;
 }
@@ -242,7 +241,7 @@ void debugFillProperties(DiagnosticPropertiesBuilder properties) {
 
 @override
 String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-    return 'RequesterState<$T>.loading()';
+  return 'RequesterState<$T>.loading()';
 }
 
 
@@ -271,7 +270,7 @@ _$SuccessCopyWith<T, _Success<T>> get copyWith => __$SuccessCopyWithImpl<T, _Suc
 
 @override
 void debugFillProperties(DiagnosticPropertiesBuilder properties) {
-    properties
+  properties
     ..add(DiagnosticsProperty('type', 'RequesterState<$T>.success'))
     ..add(DiagnosticsProperty('data', data))..add(DiagnosticsProperty('isLoading', isLoading));
 }
@@ -280,7 +279,7 @@ void debugFillProperties(DiagnosticPropertiesBuilder properties) {
 
 @override
 String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-    return 'RequesterState<$T>.success(data: $data, isLoading: $isLoading)';
+  return 'RequesterState<$T>.success(data: $data, isLoading: $isLoading)';
 }
 
 
@@ -338,7 +337,7 @@ _$FailureCopyWith<T, _Failure<T>> get copyWith => __$FailureCopyWithImpl<T, _Fai
 
 @override
 void debugFillProperties(DiagnosticPropertiesBuilder properties) {
-    properties
+  properties
     ..add(DiagnosticsProperty('type', 'RequesterState<$T>.failure'))
     ..add(DiagnosticsProperty('error', error))..add(DiagnosticsProperty('callback', callback));
 }
@@ -347,7 +346,7 @@ void debugFillProperties(DiagnosticPropertiesBuilder properties) {
 
 @override
 String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-    return 'RequesterState<$T>.failure(error: $error, callback: $callback)';
+  return 'RequesterState<$T>.failure(error: $error, callback: $callback)';
 }
 
 

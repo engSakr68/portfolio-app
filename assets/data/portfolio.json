@@ -147,8 +147,8 @@
         "https://portfolio-six-alpha-9vl8cd40tg.vercel.app/images/apps/frontdesk-3.webp"
       ],
       "screenshot_shape": "tablet",
-      "company": null,
-      "role": null,
+      "company": "PayChoice",
+      "role": "Main mobile engineer",
       "category": "Productivity",
       "platforms": [
         "Android",
@@ -431,7 +431,7 @@
       "context": "Australian fintech",
       "description": null,
       "highlights": [
-        "Main mobile engineer on Member360, M360 Scanner and GymLeads Companion.",
+        "Main mobile engineer on Member360, M360 Scanner, GymLeads Companion and GymLeads FrontDesk.",
         "Built payment features with Clean Architecture and Bloc/Cubit, on top of REST APIs, Firebase and SDKs such as OpenPath.",
         "Owned store releases end to end: signing, provisioning, compliance and rollout."
       ],
@@ -441,6 +441,22 @@
         "Bloc/Cubit",
         "REST",
         "Firebase"
+      ]
+    },
+    {
+      "period": "Mar 2023 – Mar 2024",
+      "role": "Flutter Engineer (part-time)",
+      "company": "Simaat",
+      "logo_url": null,
+      "initials": "SM",
+      "context": "Freelance · Remote",
+      "description": null,
+      "highlights": [
+        "Worked on real-estate products in Flutter, including mapping features, alongside the PayChoice role."
+      ],
+      "tags": [
+        "Flutter",
+        "Maps"
       ]
     },
     {
@@ -492,6 +508,22 @@
       "tags": [
         "Flutter",
         "Offline caching"
+      ]
+    },
+    {
+      "period": "2018",
+      "role": "Mobile Development Intern",
+      "company": "Al Riyadh (Elryad)",
+      "logo_url": null,
+      "initials": "AR",
+      "context": "Internship · Egypt",
+      "description": null,
+      "highlights": [
+        "Trained for three months in the mobile development lifecycle and object-oriented programming.",
+        "Built early e-commerce apps in Flutter."
+      ],
+      "tags": [
+        "Flutter"
       ]
     }
   ],
