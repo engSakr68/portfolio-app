@@ -1,8 +1,8 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 
-import 'package:http/http.dart' as http;
-import 'package:http/testing.dart';
+import 'package:dio/dio.dart';
 
 /// The copy that ships with the app, without images so tests stay offline.
 Map<String, dynamic> builtInFeed() {
@@ -26,10 +26,58 @@ Map<String, dynamic> builtInFeed() {
 }
 
 /// A website that answers every request with [feed].
-http.Client websiteWith(Map<String, dynamic> feed) => MockClient(
-  (_) async => http.Response.bytes(utf8.encode(jsonEncode(feed)), 200),
+Dio websiteWith(Map<String, dynamic> feed) => _dio(
+  (_) async => ResponseBody.fromString(
+    jsonEncode(feed),
+    200,
+    headers: {
+      Headers.contentTypeHeader: [Headers.jsonContentType],
+    },
+  ),
 );
 
 /// A website that can't be reached.
-http.Client get offlineWebsite =>
-    MockClient((_) async => throw http.ClientException('No connection'));
+Dio get offlineWebsite => _dio(
+  (options) async => throw DioException(
+    requestOptions: options,
+    type: DioExceptionType.connectionError,
+    message: 'No connection',
+  ),
+);
+
+/// A website that answers with [status] and [body].
+Dio websiteAnswering(int status, String body) => _dio(
+  (_) async => ResponseBody.fromString(
+    body,
+    status,
+    headers: {
+      Headers.contentTypeHeader: [Headers.jsonContentType],
+    },
+  ),
+);
+
+Dio _dio(Future<ResponseBody> Function(RequestOptions options) respond) {
+  final dio = Dio(
+    BaseOptions(responseType: ResponseType.json, validateStatus: (_) => true),
+  );
+  dio.httpClientAdapter = _Adapter(respond);
+  return dio;
+}
+
+class _Adapter implements HttpClientAdapter {
+  _Adapter(this.respond);
+
+  final Future<ResponseBody> Function(RequestOptions options) respond;
+
+  @override
+  Future<ResponseBody> fetch(
+    RequestOptions options,
+    Stream<Uint8List>? requestStream,
+    Future<void>? cancelFuture,
+  ) {
+    return respond(options);
+  }
+
+  @override
+  void close({bool force = false}) {}
+}
