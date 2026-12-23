@@ -1,13 +1,16 @@
 import 'dart:convert';
 
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:http/http.dart' as http;
 import 'package:plugin_platform_interface/plugin_platform_interface.dart';
-import 'package:portfolio/app.dart';
-import 'package:portfolio/cubits/theme_cubit.dart';
-import 'package:portfolio/data/portfolio_repository.dart';
+import 'package:portfolio/core/constants/app_constants.dart';
+import 'package:portfolio/core/helpers/di.dart';
+import 'package:portfolio/main.dart';
+import 'package:portfolio/my_app.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
+import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
 import 'package:url_launcher_platform_interface/url_launcher_platform_interface.dart';
 
 import 'support/feed.dart';
@@ -35,7 +38,7 @@ void main() {
   Future<void> start(
     WidgetTester tester, {
     Map<String, dynamic>? saved,
-    http.Client? website,
+    Dio? website,
     Size size = const Size(390, 844),
     double textScale = 1,
   }) async {
@@ -47,19 +50,14 @@ void main() {
     addTearDown(tester.platformDispatcher.clearAllTestValues);
 
     SharedPreferences.setMockInitialValues({
-      PortfolioRepository.savedKey: jsonEncode(saved ?? builtInFeed()),
+      ApplicationConstants.keyPortfolio: jsonEncode(saved ?? builtInFeed()),
     });
-    final preferences = await SharedPreferences.getInstance();
+    SharedPreferencesAsyncPlatform.instance =
+        InMemorySharedPreferencesAsync.empty();
+    final theme = await setupApp();
+    getIt.registerSingleton<Dio>(website ?? offlineWebsite);
 
-    await tester.pumpWidget(
-      PortfolioApp(
-        repository: PortfolioRepository(
-          preferences: preferences,
-          client: website ?? offlineWebsite,
-        ),
-        preferences: preferences,
-      ),
-    );
+    await tester.pumpWidget(MyApp(initialTheme: theme));
     await tester.pumpAndSettle();
   }
 
@@ -150,7 +148,7 @@ void main() {
     expect(Theme.of(page).brightness, Brightness.dark);
 
     final preferences = await SharedPreferences.getInstance();
-    expect(ThemeCubit(preferences).state, ThemeMode.dark);
+    expect(preferences.getString(ApplicationConstants.keyTheme), 'dark');
   });
 
   testWidgets('pulling down while offline keeps the content', (tester) async {

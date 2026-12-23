@@ -8,26 +8,34 @@ A Flutter version of [my portfolio](https://portfolio-six-alpha-9vl8cd40tg.verce
 
 - The website publishes its content as [`portfolio.json`](https://portfolio-six-alpha-9vl8cd40tg.vercel.app/portfolio.json), and the app reads it on every start. Publishing the site updates the app.
 - The last download is kept on the phone, and a copy ships with the app, so the text is there offline. Images appear once they have been downloaded.
-- State is handled with Cubit (`flutter_bloc`). The theme follows the phone until you pick light or dark.
+- The app uses the same layout and core as the Resivo base: GetIt and Injectable, Dio, `MyResult`, requesters, auto_route, DeviceCubit, and AdaptiveTheme. The theme follows the phone until you pick light or dark.
 
 ```
 lib/
-  data/      the feed's models, and the repository that loads and saves it
-  cubits/    the portfolio on screen, and the chosen theme
-  pages/     About, Apps, app details, Experience, Contact
-  theme/     the website's colours and type, in light and dark
-  widgets/   shared pieces
+  core/        shared HTTP, DI, routing, theme, and widgets
+  env/         dev, stage, and prod settings
+  features/    About, Apps, Experience, Contact, and the portfolio feed
+  main.dart
+  my_app.dart
 ```
 
 ## Run it
 
 ```bash
 flutter pub get
-flutter run
+flutter run --flavor prod --dart-define-from-file=.run/json/prod.json
 flutter test
 ```
 
+Android needs a flavor: `dev`, `stage`, or `prod`. Each one keeps the same application id.
+
 To use a local copy of the website from the Android emulator, add `--dart-define=SITE_URL=http://10.0.2.2:8000`.
+
+After changing Injectable, Freezed, or route annotations:
+
+```bash
+dart run build_runner build
+```
 
 ## Build a release
 
@@ -41,7 +49,8 @@ keyPassword=...
 ```
 
 ```bash
-flutter build apk --release
+dart run lib/env/env_specific_handlers/prod_handler.dart
+flutter build apk --release --flavor prod --dart-define-from-file=.run/json/prod.json
 ```
 
 The fonts are used under the [SIL Open Font License](assets/fonts/OFL.txt).

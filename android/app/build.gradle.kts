@@ -38,6 +38,22 @@ android {
         versionName = flutter.versionName
     }
 
+    flavorDimensions += "app"
+    productFlavors {
+        create("dev") {
+            dimension = "app"
+            applicationId = "com.mohamedsaber.portfolio"
+        }
+        create("stage") {
+            dimension = "app"
+            applicationId = "com.mohamedsaber.portfolio"
+        }
+        create("prod") {
+            dimension = "app"
+            applicationId = "com.mohamedsaber.portfolio"
+        }
+    }
+
     // Visitors download the APK directly, so its native libraries are compressed.
     packaging {
         jniLibs {
