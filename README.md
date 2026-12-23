@@ -14,7 +14,8 @@ A Flutter version of [my portfolio](https://portfolio-six-alpha-9vl8cd40tg.verce
 lib/
   core/        shared HTTP, DI, routing, theme, and widgets
   env/         dev, stage, and prod settings
-  features/    About, Apps, Experience, Contact, and the portfolio feed
+  features/    About, Apps, Experience, Contact, and the portfolio feed.
+               Each page keeps its screen, imports, and controller apart.
   main.dart
   my_app.dart
 ```
