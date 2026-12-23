@@ -1,0 +1,184 @@
+import 'dart:convert';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:plugin_platform_interface/plugin_platform_interface.dart';
+import 'package:portfolio/app.dart';
+import 'package:portfolio/cubits/theme_cubit.dart';
+import 'package:portfolio/data/portfolio_repository.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:url_launcher_platform_interface/url_launcher_platform_interface.dart';
+
+import 'support/feed.dart';
+
+class _FakeLauncher extends Fake
+    with MockPlatformInterfaceMixin
+    implements UrlLauncherPlatform {
+  final opened = <String>[];
+
+  @override
+  Future<bool> launchUrl(String url, LaunchOptions options) async {
+    opened.add(url);
+
+    return true;
+  }
+}
+
+void main() {
+  late _FakeLauncher launcher;
+
+  WidgetController.hitTestWarningShouldBeFatal = true;
+
+  setUp(() => UrlLauncherPlatform.instance = launcher = _FakeLauncher());
+
+  Future<void> start(
+    WidgetTester tester, {
+    Map<String, dynamic>? saved,
+    http.Client? website,
+    Size size = const Size(390, 844),
+    double textScale = 1,
+  }) async {
+    tester.view
+      ..physicalSize = size
+      ..devicePixelRatio = 1;
+    tester.platformDispatcher.textScaleFactorTestValue = textScale;
+    addTearDown(tester.view.reset);
+    addTearDown(tester.platformDispatcher.clearAllTestValues);
+
+    SharedPreferences.setMockInitialValues({
+      PortfolioRepository.savedKey: jsonEncode(saved ?? builtInFeed()),
+    });
+    final preferences = await SharedPreferences.getInstance();
+
+    await tester.pumpWidget(
+      PortfolioApp(
+        repository: PortfolioRepository(
+          preferences: preferences,
+          client: website ?? offlineWebsite,
+        ),
+        preferences: preferences,
+      ),
+    );
+    await tester.pumpAndSettle();
+  }
+
+  Future<void> tapVisible(WidgetTester tester, Finder finder) async {
+    await tester.scrollUntilVisible(
+      finder,
+      200,
+      scrollable: find.byType(Scrollable).hitTestable().first,
+    );
+    await tester.ensureVisible(finder);
+    await tester.pumpAndSettle();
+    await tester.tap(finder);
+    await tester.pumpAndSettle();
+  }
+
+  Future<void> openTab(WidgetTester tester, String label) async {
+    await tester.tap(
+      find.descendant(
+        of: find.byType(NavigationBar),
+        matching: find.text(label),
+      ),
+    );
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('the saved copy is replaced by the latest one', (tester) async {
+    final latest = builtInFeed();
+    (latest['profile'] as Map<String, dynamic>)['title'] =
+        'Edited on the website';
+
+    await start(tester, website: websiteWith(latest));
+
+    expect(find.text('Edited on the website'), findsOneWidget);
+  });
+
+  testWidgets('an app opens with its store links', (tester) async {
+    await start(tester);
+
+    await tapVisible(tester, find.text('See my apps'));
+    await tapVisible(tester, find.text('Sakan'));
+    await tester.tap(find.text('Google Play'));
+
+    expect(launcher.opened, [
+      'https://play.google.com/store/apps/details?id=co.sakan.android',
+    ]);
+  });
+
+  testWidgets('the CV button follows the website', (tester) async {
+    await start(tester, saved: builtInFeed()..['cv_url'] = null);
+    expect(find.text('Download CV'), findsNothing);
+
+    await tester.pumpWidget(const SizedBox());
+    await start(
+      tester,
+      saved: builtInFeed()..['cv_url'] = 'https://portfolio.test/cv',
+    );
+    await tapVisible(tester, find.text('Download CV'));
+
+    expect(launcher.opened, ['https://portfolio.test/cv']);
+  });
+
+  testWidgets('contact rows open the matching app', (tester) async {
+    final feed = builtInFeed();
+    (feed['profile'] as Map<String, dynamic>)
+      ..['phone'] = '+20 100 000 0000'
+      ..['email'] = 'hello@portfolio.test';
+    await start(tester, saved: feed);
+    await openTab(tester, 'Contact');
+
+    for (final label in ['Call', 'WhatsApp', 'Telegram', 'Email']) {
+      await tapVisible(tester, find.text(label));
+    }
+
+    expect(launcher.opened, [
+      'tel:+201000000000',
+      'https://wa.me/201000000000',
+      'https://t.me/+201000000000',
+      'mailto:hello@portfolio.test',
+    ]);
+  });
+
+  testWidgets('the chosen theme is remembered', (tester) async {
+    await start(tester);
+    await openTab(tester, 'Contact');
+    await tapVisible(tester, find.text('Dark'));
+
+    final page = tester.element(find.text('Dark'));
+    expect(Theme.of(page).brightness, Brightness.dark);
+
+    final preferences = await SharedPreferences.getInstance();
+    expect(ThemeCubit(preferences).state, ThemeMode.dark);
+  });
+
+  testWidgets('pulling down while offline keeps the content', (tester) async {
+    await start(tester);
+
+    await tester.fling(find.byType(ListView).first, const Offset(0, 400), 1000);
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text('Couldn’t reach the website. Showing the saved copy.'),
+      findsOneWidget,
+    );
+    expect(find.text('Senior Full-Stack Developer / AI-Powered'), findsOne);
+  });
+
+  testWidgets('every page fits a small phone with large text', (tester) async {
+    await start(tester, size: const Size(320, 640), textScale: 1.6);
+
+    for (final tab in ['About', 'Apps', 'Experience', 'Contact']) {
+      await openTab(tester, tab);
+      final list = find.byType(ListView).hitTestable().first;
+
+      for (var i = 0; i < 12; i++) {
+        await tester.drag(list, const Offset(0, -500));
+        await tester.pumpAndSettle();
+      }
+
+      expect(tester.takeException(), isNull, reason: tab);
+    }
+  });
+}
