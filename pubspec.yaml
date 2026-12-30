@@ -2,7 +2,7 @@ name: portfolio
 description: "Mohamed Saber's portfolio as a Flutter app."
 publish_to: 'none'
 
-version: 1.2.0+3
+version: 1.2.1+4
 
 environment:
   sdk: ^3.11.0

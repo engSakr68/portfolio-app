@@ -1,12 +1,12 @@
 # Mohamed Saber: portfolio app
 
-A Flutter version of [my portfolio](https://portfolio-six-alpha-9vl8cd40tg.vercel.app): the apps I've worked on, my experience, my CV and ways to reach me.
+A Flutter version of [my portfolio](https://mohamedsaber.xyz): the apps I've worked on, my experience, my CV and ways to reach me.
 
 **[Download for Android](https://github.com/engSakr68/portfolio-app/releases/latest/download/mohamed-saber-portfolio.apk)**. Android asks for permission first, because the app comes from outside the Play Store.
 
 ## How it works
 
-- The website publishes its content as [`portfolio.json`](https://portfolio-six-alpha-9vl8cd40tg.vercel.app/portfolio.json), and the app reads it on every start. Publishing the site updates the app.
+- The website publishes its content as [`portfolio.json`](https://mohamedsaber.xyz/portfolio.json), and the app reads it on every start. Saving a change in the site's dashboard updates the app.
 - When a newer release is out, the Android app says so and links to the download.
 - The last download is kept on the phone, and a copy ships with the app, so the text is there offline. Images appear once they have been downloaded.
 - The app uses the same layout and core as the Resivo base: GetIt and Injectable, Dio, `MyResult`, requesters, auto_route, DeviceCubit, and AdaptiveTheme. The theme follows the phone until you pick light or dark.

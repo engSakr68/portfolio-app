@@ -1,14 +1,14 @@
 {
   "version": 1,
-  "website_url": "https://portfolio-six-alpha-9vl8cd40tg.vercel.app",
-  "cv_url": "https://portfolio-six-alpha-9vl8cd40tg.vercel.app/cv",
+  "website_url": "https://mohamedsaber.xyz",
+  "cv_url": "https://mohamedsaber.xyz/cv",
   "profile": {
     "name": "Mohamed Saber",
     "title": "Senior Full-Stack Developer / AI-Powered",
     "summary": "I’ve spent 8 years building Flutter apps for fintech, real estate, e-commerce and enterprise teams, and shipped more than 40 of them to Google Play and the App Store. Now I’m extending that work to the backend and the web with Laravel, React and AI-assisted development.",
     "availability": "Open to senior Flutter, mobile architecture and full-stack roles",
     "location": "Cairo, Egypt",
-    "photo_url": "https://portfolio-six-alpha-9vl8cd40tg.vercel.app/images/mohamed-saber.webp",
+    "photo_url": "https://mohamedsaber.xyz/images/mohamed-saber.webp",
     "email": "mohamedsabersakr@gmail.com",
     "phone": "+20 101 157 0518",
     "linkedin_url": "https://www.linkedin.com/in/mohamed-saber-10b646252/",
@@ -38,11 +38,11 @@
       "native_name": null,
       "glyph": "M",
       "color": "#c0267d",
-      "icon_url": "https://portfolio-six-alpha-9vl8cd40tg.vercel.app/images/apps/member360.webp",
+      "icon_url": "https://mohamedsaber.xyz/images/apps/member360.webp",
       "screenshot_urls": [
-        "https://portfolio-six-alpha-9vl8cd40tg.vercel.app/images/apps/member360-1.webp",
-        "https://portfolio-six-alpha-9vl8cd40tg.vercel.app/images/apps/member360-2.webp",
-        "https://portfolio-six-alpha-9vl8cd40tg.vercel.app/images/apps/member360-3.webp"
+        "https://mohamedsaber.xyz/images/apps/member360-1.webp",
+        "https://mohamedsaber.xyz/images/apps/member360-2.webp",
+        "https://mohamedsaber.xyz/images/apps/member360-3.webp"
       ],
       "screenshot_shape": "phone",
       "company": "PayChoice",
@@ -72,11 +72,11 @@
       "native_name": null,
       "glyph": "S",
       "color": "#e0703f",
-      "icon_url": "https://portfolio-six-alpha-9vl8cd40tg.vercel.app/images/apps/m360-scanner.webp",
+      "icon_url": "https://mohamedsaber.xyz/images/apps/m360-scanner.webp",
       "screenshot_urls": [
-        "https://portfolio-six-alpha-9vl8cd40tg.vercel.app/images/apps/m360-scanner-1.webp",
-        "https://portfolio-six-alpha-9vl8cd40tg.vercel.app/images/apps/m360-scanner-2.webp",
-        "https://portfolio-six-alpha-9vl8cd40tg.vercel.app/images/apps/m360-scanner-3.webp"
+        "https://mohamedsaber.xyz/images/apps/m360-scanner-1.webp",
+        "https://mohamedsaber.xyz/images/apps/m360-scanner-2.webp",
+        "https://mohamedsaber.xyz/images/apps/m360-scanner-3.webp"
       ],
       "screenshot_shape": "phone",
       "company": "PayChoice",
@@ -106,11 +106,11 @@
       "native_name": null,
       "glyph": "G",
       "color": "#3565ad",
-      "icon_url": "https://portfolio-six-alpha-9vl8cd40tg.vercel.app/images/apps/gymleads.webp",
+      "icon_url": "https://mohamedsaber.xyz/images/apps/gymleads.webp",
       "screenshot_urls": [
-        "https://portfolio-six-alpha-9vl8cd40tg.vercel.app/images/apps/gymleads-1.webp",
-        "https://portfolio-six-alpha-9vl8cd40tg.vercel.app/images/apps/gymleads-2.webp",
-        "https://portfolio-six-alpha-9vl8cd40tg.vercel.app/images/apps/gymleads-3.webp"
+        "https://mohamedsaber.xyz/images/apps/gymleads-1.webp",
+        "https://mohamedsaber.xyz/images/apps/gymleads-2.webp",
+        "https://mohamedsaber.xyz/images/apps/gymleads-3.webp"
       ],
       "screenshot_shape": "phone",
       "company": "PayChoice",
@@ -140,11 +140,11 @@
       "native_name": null,
       "glyph": "F",
       "color": "#344950",
-      "icon_url": "https://portfolio-six-alpha-9vl8cd40tg.vercel.app/images/apps/frontdesk.webp",
+      "icon_url": "https://mohamedsaber.xyz/images/apps/frontdesk.webp",
       "screenshot_urls": [
-        "https://portfolio-six-alpha-9vl8cd40tg.vercel.app/images/apps/frontdesk-1.webp",
-        "https://portfolio-six-alpha-9vl8cd40tg.vercel.app/images/apps/frontdesk-2.webp",
-        "https://portfolio-six-alpha-9vl8cd40tg.vercel.app/images/apps/frontdesk-3.webp"
+        "https://mohamedsaber.xyz/images/apps/frontdesk-1.webp",
+        "https://mohamedsaber.xyz/images/apps/frontdesk-2.webp",
+        "https://mohamedsaber.xyz/images/apps/frontdesk-3.webp"
       ],
       "screenshot_shape": "tablet",
       "company": "PayChoice",
@@ -174,11 +174,11 @@
       "native_name": null,
       "glyph": "O",
       "color": "#0d141a",
-      "icon_url": "https://portfolio-six-alpha-9vl8cd40tg.vercel.app/images/apps/o2-performance.webp",
+      "icon_url": "https://mohamedsaber.xyz/images/apps/o2-performance.webp",
       "screenshot_urls": [
-        "https://portfolio-six-alpha-9vl8cd40tg.vercel.app/images/apps/o2-performance-1.webp",
-        "https://portfolio-six-alpha-9vl8cd40tg.vercel.app/images/apps/o2-performance-2.webp",
-        "https://portfolio-six-alpha-9vl8cd40tg.vercel.app/images/apps/o2-performance-3.webp"
+        "https://mohamedsaber.xyz/images/apps/o2-performance-1.webp",
+        "https://mohamedsaber.xyz/images/apps/o2-performance-2.webp",
+        "https://mohamedsaber.xyz/images/apps/o2-performance-3.webp"
       ],
       "screenshot_shape": "phone",
       "company": null,
@@ -208,11 +208,11 @@
       "native_name": "سكن",
       "glyph": "س",
       "color": "#d93a3a",
-      "icon_url": "https://portfolio-six-alpha-9vl8cd40tg.vercel.app/images/apps/sakan.webp",
+      "icon_url": "https://mohamedsaber.xyz/images/apps/sakan.webp",
       "screenshot_urls": [
-        "https://portfolio-six-alpha-9vl8cd40tg.vercel.app/images/apps/sakan-1.webp",
-        "https://portfolio-six-alpha-9vl8cd40tg.vercel.app/images/apps/sakan-2.webp",
-        "https://portfolio-six-alpha-9vl8cd40tg.vercel.app/images/apps/sakan-3.webp"
+        "https://mohamedsaber.xyz/images/apps/sakan-1.webp",
+        "https://mohamedsaber.xyz/images/apps/sakan-2.webp",
+        "https://mohamedsaber.xyz/images/apps/sakan-3.webp"
       ],
       "screenshot_shape": "phone",
       "company": null,
@@ -426,7 +426,7 @@
       "period": "Mar 2023 – Nov 2026",
       "role": "Senior Flutter Developer",
       "company": "PayChoice",
-      "logo_url": "https://portfolio-six-alpha-9vl8cd40tg.vercel.app/images/companies/paychoice.webp",
+      "logo_url": "https://mohamedsaber.xyz/images/companies/paychoice.webp",
       "initials": "PC",
       "context": "Australian fintech",
       "description": null,

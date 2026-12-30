@@ -24,7 +24,7 @@ class AppConfig {
           : 'https://$_appBaseUrl';
     }
 
-    return 'https://portfolio-six-alpha-9vl8cd40tg.vercel.app';
+    return 'https://mohamedsaber.xyz';
   }
 
   String get feedUrl => '$siteUrl/portfolio.json';
